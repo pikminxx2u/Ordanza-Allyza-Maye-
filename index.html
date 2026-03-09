@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechHub Pangasinan Event Registration</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <noscript>
+        <div style="background: red; color: white; padding: 20px; text-align: center; font-size: 18px;">
+            JavaScript is required for full functionality. Please enable it to register for events.
+        </div>
+    </noscript>
+
+    <!-- Header Dito -->
+    <header>
+        <h1>TechHub Pangasinan</h1>
+        <p>Event Registration System</p>
+    </header>
+
+    <!-- Main Container Dito -->
+    <div class="container">
+
+        <!-- Registration Form Dito -->
+        <div class="form-box">
+            <h2>Register for an Event</h2>
+
+            <div class="form-group">
+                <label for="name">Your Name:</label>
+                <input type="text" id="name" placeholder="Enter your full name" oninput="checkName()">
+                <span class="error-msg" id="nameError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" placeholder="Enter your email" oninput="checkEmail()">
+                <span class="error-msg" id="emailError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="event">Choose Event:</label>
+                <select id="event">
+                    <option value="">-- Select an Event --</option>
+                    <option value="JavaScript Basics">JavaScript Basics</option>
+                    <option value="CSS Styling">CSS Styling</option>
+                    <option value="Web Development Bootcamp">Web Development Bootcamp</option>
+                </select>
+                <span class="error-msg" id="eventError"></span>
+            </div>
+
+            <button id="submitBtn" onclick="handleSubmit()">Register Now</button>
+            <button id="resetBtn" onclick="handleReset()">Reset All</button>
+        </div>
+
+        <!-- Slots Section Dito -->
+        <div class="slots-box">
+            <h2>Available Slots</h2>
+
+            <div class="slot-item">
+                <p>JavaScript Basics:</p>
+                <span id="slots-js">10</span> slots left
+            </div>
+
+            <div class="slot-item">
+                <p>CSS Styling:</p>
+                <span id="slots-css">10</span> slots left
+            </div>
+
+            <div class="slot-item">
+                <p>Web Development Bootcamp:</p>
+                <span id="slots-bootcamp">10</span> slots left
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Alert Box Dito -->
+    <div id="alertBox" class="alert" style="display:none;"></div>
+
+    <!-- Dashboard Section Dito -->
+    <div class="dashboard">
+        <h2>Registered Users Dashboard</h2>
+        <p>Total registered: <strong id="totalCount">0</strong></p>
+
+        <table id="dashboardTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Event</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <!-- Rows added ni JavaScript Dito -->
+            </tbody>
+        </table>
+
+        <p id="emptyMsg">No registrations yet. Be the first to sign up!</p>
+    </div>
+
+    <footer>
+        <p>TechHub Pangasinan &copy; 2026 | Built with HTML, CSS &amp; JavaScript</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

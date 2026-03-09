@@ -1,0 +1,349 @@
+/* ===========================
+   TechHub Pangasinan Styles
+   Made by a beginner coder :)
+   =========================== */
+
+/* CSS Variables for colors */
+:root {
+    --primary-color: #007bff;
+    --danger-color: #dc3545;
+    --success-color: #28a745;
+    --warning-color: #ffc107;
+    --bg-color: #f0f0f0;
+    --text-color: #333333;
+    --border-color: #cccccc;
+}
+
+/* Reset some default styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-size: 16px;
+}
+
+/* ---- Header ---- */
+header {
+    background-color: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    border-bottom: 4px solid #0056b3;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+header p {
+    font-size: 14px;
+    color: #d0e8ff;
+}
+
+/* ---- Main Container (flexbox layout) ---- */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 30px 20px;
+    flex-wrap: wrap;
+}
+
+/* ---- Form Box ---- */
+.form-box {
+    background-color: white;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 25px;
+    width: 380px;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+}
+
+.form-box h2 {
+    margin-bottom: 20px;
+    font-size: 20px;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 8px;
+}
+
+/* ---- Form Groups ---- */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+/* Hover effect on inputs */
+.form-group input:hover,
+.form-group select:hover {
+    border-color: var(--primary-color);
+}
+
+/* Focus style for accessibility */
+.form-group input:focus,
+.form-group select:focus {
+    outline: 2px solid var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* Error class - makes border red */
+.error {
+    border: 2px solid var(--danger-color) !important;
+}
+
+/* Error message text */
+.error-msg {
+    color: var(--danger-color);
+    font-size: 12px;
+    display: block;
+    margin-top: 4px;
+}
+
+/* ---- Buttons ---- */
+#submitBtn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+    width: 100%;
+    margin-bottom: 10px;
+    transition: background-color 0.3s;
+}
+
+#submitBtn:hover {
+    background-color: #0056b3;
+}
+
+#resetBtn {
+    background-color: var(--danger-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    width: 100%;
+    transition: background-color 0.3s;
+}
+
+#resetBtn:hover {
+    background-color: #a71d2a;
+}
+
+/* ---- Slots Box ---- */
+.slots-box {
+    background-color: white;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 25px;
+    width: 280px;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+}
+
+.slots-box h2 {
+    margin-bottom: 20px;
+    font-size: 20px;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 8px;
+}
+
+.slot-item {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    padding: 12px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.slot-item p {
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+.slot-item span {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--success-color);
+}
+
+/* When slots are low, color changes to orange */
+.slot-item span.low {
+    color: var(--warning-color);
+}
+
+/* When event is full, color changes to red */
+.slot-item span.full {
+    color: var(--danger-color);
+}
+
+/* ---- Alert Box ---- */
+.alert {
+    margin: 0 20px 20px 20px;
+    padding: 15px 20px;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+
+    /* Fade-in animation */
+    animation: fadeIn 1s ease;
+}
+
+.alert.success {
+    background-color: #d4edda;
+    border: 2px solid var(--success-color);
+    color: #155724;
+}
+
+.alert.error {
+    background-color: #f8d7da;
+    border: 2px solid var(--danger-color);
+    color: #721c24;
+}
+
+/* Fade-in animation keyframes */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---- Dashboard ---- */
+.dashboard {
+    margin: 0 20px 30px 20px;
+    background-color: white;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+}
+
+.dashboard h2 {
+    font-size: 20px;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+}
+
+.dashboard p {
+    margin-bottom: 15px;
+    font-size: 14px;
+    color: #555;
+}
+
+/* Dashboard Table */
+#dashboardTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+#dashboardTable th {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px;
+    text-align: left;
+    border: 1px solid #0056b3;
+}
+
+#dashboardTable td {
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    background-color: #fafafa;
+}
+
+/* Alternating row colors */
+#dashboardTable tr:nth-child(even) td {
+    background-color: #f0f4ff;
+}
+
+#dashboardTable tr:hover td {
+    background-color: #dce8ff;
+}
+
+#emptyMsg {
+    text-align: center;
+    color: #999;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+/* ---- Footer ---- */
+footer {
+    background-color: #333;
+    color: #ccc;
+    text-align: center;
+    padding: 15px;
+    font-size: 13px;
+}
+
+/* ---- Responsive Design (mobile) ---- */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 20px;
+    }
+
+    .container {
+        flex-direction: column;
+        align-items: center;
+        padding: 15px;
+    }
+
+    .form-box {
+        width: 100%;
+    }
+
+    .slots-box {
+        width: 100%;
+    }
+
+    .dashboard {
+        margin: 0 10px 20px 10px;
+    }
+
+    #dashboardTable {
+        font-size: 12px;
+    }
+
+    #dashboardTable th,
+    #dashboardTable td {
+        padding: 7px 5px;
+    }
+}
